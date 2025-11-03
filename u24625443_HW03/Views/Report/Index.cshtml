@@ -1,0 +1,1032 @@
+﻿@model u24625443_HW03.ViewModels.ReportViewModel
+@{
+    ViewBag.Title = "Report";
+}
+
+<style>
+    .analytics-container {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    .report-selector {
+        background: #ffd380;
+        border-radius: 2px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .selector-title {
+        color: #2c3e50;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .report-btn-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .report-type-btn {
+        padding: 12px 18px;
+        border-radius: 2px;
+        border: 3px solid transparent;
+        background: #74a892;
+        color: #2c3e50;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .report-type-btn i {
+            font-size: 2rem;
+            color: #436e6f;
+        }
+
+        .report-type-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.3);
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .report-type-btn.active {
+            background: #a49e97;
+            color: white;
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+
+            .report-type-btn.active i {
+                color: white;
+            }
+
+    .report-display-area {
+        background: #ffd380;
+        border-radius: 2px;
+        padding: 35px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .report-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-bottom: 20px;
+        border-bottom: 3px solid #f0f0f0;
+        margin-bottom: 20px;
+    }
+
+        .report-header h3 {
+            margin: 0;
+            color: #a49e97;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .report-header i {
+            font-size: 2.5rem;
+            background: #a49e97;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+    .chart-container {
+        background: #f7ebe7;
+        border-radius: 2px;
+        padding: 25px;
+        margin-bottom: 30px;
+        box-shadow: inset 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .analytics-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 20px;
+    }
+
+        .analytics-table thead {
+            background: #efd7cf;
+            color: white;
+        }
+
+        .analytics-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+        }
+
+            .analytics-table th:first-child {
+                border-radius: 2px 0 0 0;
+            }
+
+            .analytics-table th:last-child {
+                border-radius: 0 10px 0 0;
+            }
+
+        .analytics-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e8e8e8;
+            background: white;
+        }
+
+        .analytics-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+            .analytics-table tbody tr:hover {
+                background: #f8f9fa !important;
+                transform: scale(1.01);
+            }
+
+            .analytics-table tbody tr:last-child td:first-child {
+                border-radius: 0 0 0 2px;
+            }
+
+            .analytics-table tbody tr:last-child td:last-child {
+                border-radius: 0 0 2px 0;
+            }
+
+    .rank-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #deae9f;
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .save-report-panel {
+        background: #d1dbe4;
+        border-radius: 2px;
+        padding: 25px;
+        margin-top: 30px;
+    }
+
+    .save-panel-title {
+        font-weight: 700;
+        color: #a49e97;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .save-form-group {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .save-input {
+        flex: 1;
+        min-width: 200px;
+        padding: 12px 18px;
+        border: 2px solid #a49e97;
+        border-radius: 2px;
+        font-size: 0.95rem;
+    }
+
+        .save-input:focus {
+            outline: none;
+            border-color: #a49e97;
+            box-shadow: 0 0 0 3px rgba(0,131,143,0.1);
+        }
+
+    .save-select {
+        padding: 12px 18px;
+        border: 2px solid #a49e97;
+        border-radius: 2px;
+        font-size: 0.95rem;
+        background: white;
+        cursor: pointer;
+    }
+
+    .save-btn {
+        padding: 12px 30px;
+        background: #a49e97;
+        color: white;
+        border: none;
+        border-radius: 2px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,131,143,0.4);
+        }
+
+    .archive-section {
+        background: #ffd380;
+        border-radius: 2px;
+        padding: 35px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .archive-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-bottom: 20px;
+        border-bottom: 3px solid #f0f0f0;
+        margin-bottom: 25px;
+    }
+
+        .archive-header h3 {
+            margin: 0;
+            color: #2c3e50;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+
+    .archive-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .archive-table thead {
+            background: #7d6b57;
+            color: white;
+        }
+
+        .archive-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+        }
+
+            .archive-table th:first-child {
+                border-radius: 2px 0 0 0;
+            }
+
+            .archive-table th:last-child {
+                border-radius: 0 2px 0 0;
+            }
+
+        .archive-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e8e8e8;
+            background: #f0ead2;
+        }
+
+        .archive-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+    .file-type-badge {
+        padding: 6px 14px;
+        border-radius: 2px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    .badge-pdf {
+        background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        color: white;
+    }
+
+    .badge-excel {
+        background: linear-gradient(135deg, #1e9600 0%, #5cb85c 100%);
+        color: white;
+    }
+
+    .archive-action-btn {
+        padding: 8px 16px;
+        border-radius: 2px;
+        border: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 6px;
+    }
+
+    .btn-download {
+        background: #d7e3fc;
+        color: darkblue;
+    }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+        }
+
+    .btn-edit-desc {
+        background: #893f71;
+        color: white;
+    }
+
+        .btn-edit-desc:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(240,147,251,0.4);
+        }
+
+    .btn-remove {
+        background: #d74a49;
+        color: white;
+    }
+
+        .btn-remove:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,8,68,0.4);
+        }
+
+    .no-data-message {
+        text-align: center;
+        padding: 40px;
+        color: #893f71;
+        font-size: 1.1rem;
+    }
+
+        .no-data-message i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+</style>
+
+<div class="analytics-container">
+    <h1 class="mb-4" style="color: #2c3e50; font-weight: 700;">
+        <i class="fas fa-chart-line"></i> Report
+    </h1>
+
+    <!-- REPORT TYPE SELECTOR -->
+    <div class="report-selector">
+        <div class="selector-title">
+            <i class="fas fa-filter"></i> Select the type of report:
+        </div>
+        <div class="report-btn-grid">
+            <a href="@Url.Action("Index", new { reportType = "popular" })"
+               class="report-type-btn @(Model.ReportType == "popular" ? "active" : "")">
+                <i class="fas fa-star"></i>
+                <span>Popular Products</span>
+            </a>
+            <a href="@Url.Action("Index", new { reportType = "sales" })"
+               class="report-type-btn @(Model.ReportType == "sales" ? "active" : "")">
+                <i class="fas fa-chart-bar"></i>
+                <span>Sales</span>
+            </a>
+            <a href="@Url.Action("Index", new { reportType = "customer" })"
+               class="report-type-btn @(Model.ReportType == "customer" ? "active" : "")">
+                <i class="fas fa-user-check"></i>
+                <span>Customers</span>
+            </a>
+            <a href="@Url.Action("Index", new { reportType = "staff" })"
+               class="report-type-btn @(Model.ReportType == "staff" ? "active" : "")">
+                <i class="fas fa-medal"></i>
+                <span>Staff </span>
+            </a>
+        </div>
+    </div>
+
+    <!-- REPORT DISPLAY SECTION -->
+    <div class="report-display-area">
+        <div class="report-header">
+            @switch (Model.ReportType)
+            {
+                case "popular":
+                    <i class="fas fa-star"></i>
+                    <h3>Popular Products</h3>
+                    break;
+                case "sales":
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Sale Trends</h3>
+                    break;
+                case "customer":
+                    <i class="fas fa-user-check"></i>
+                    <h3>Customer Performance</h3>
+                    break;
+                case "staff":
+                    <i class="fas fa-medal"></i>
+                    <h3>Staff Performance</h3>
+                    break;
+            }
+        </div>
+
+        @* ========== POPULAR PRODUCTS REPORT ========== *@
+        @if (Model.ReportType == "popular" && Model.PopularProducts != null)
+        {
+            <div class="chart-container">
+                <canvas id="reportChart" style="max-height: 450px;"></canvas>
+            </div>
+            <div class="table-responsive">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Product Name</th>
+                            <th>Product Brand</th>
+                            <th>Category</th>
+                            <th>Orders</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int productRank = 1; }
+                        @foreach (var item in Model.PopularProducts)
+                        {
+                            <tr>
+                                <td><span class="rank-badge">@productRank</span></td>
+                                <td><strong>@item.ProductName</strong></td>
+                                <td>@item.BrandName</td>
+                                <td>@item.CategoryName</td>
+                                <td><strong style="color: #667eea;">@item.OrderCount</strong></td>
+                                <td><strong style="color: #11998e;">@item.TotalRevenue.ToString("C")</strong></td>
+                            </tr>
+                            productRank++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        @* ========== SALES FREQUENCY REPORT ========== *@
+        @if (Model.ReportType == "sales" && Model.SalesFrequency != null)
+        {
+            <div class="chart-container">
+                <canvas id="reportChart" style="max-height: 450px;"></canvas>
+            </div>
+            <div class="table-responsive">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Total Orders</th>
+                            <th>Quantity Sold</th>
+                            <th>Total Income</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.SalesFrequency)
+                        {
+                            <tr>
+                                <td><strong>@item.OrderDate.ToString("MMM dd, yyyy")</strong></td>
+                                <td><span style="color: #667eea; font-weight: 600;">@item.TotalOrders</span></td>
+                                <td><span style="color: #f5576c; font-weight: 600;">@item.TotalQuantity</span></td>
+                                <td><strong style="color: #11998e;">@item.TotalRevenue.ToString("C")</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @* ========== CUSTOMER RANKING REPORT ========== *@
+        @if (Model.ReportType == "customer" && Model.CustomerRanking != null)
+        {
+            <div class="chart-container">
+                <canvas id="reportChart" style="max-height: 450px;"></canvas>
+            </div>
+            <div class="table-responsive">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Orders</th>
+                            <th>Items</th>
+                            <th>Total Amount Spent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int customerRank = 1; }
+                        @foreach (var item in Model.CustomerRanking)
+                        {
+                            <tr>
+                                <td><span class="rank-badge">@customerRank</span></td>
+                                <td><strong>@item.CustomerName</strong></td>
+                                <td>@item.Email</td>
+                                <td><span style="color: #667eea; font-weight: 600;">@item.TotalOrders</span></td>
+                                <td><span style="color: #f5576c; font-weight: 600;">@item.TotalQuantity</span></td>
+                                <td><strong style="color: #11998e;">@item.TotalSpent.ToString("C")</strong></td>
+                            </tr>
+                            customerRank++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @* ========== STAFF RANKING REPORT ========== *@
+        @if (Model.ReportType == "staff" && Model.StaffRanking != null)
+        {
+            <div class="chart-container">
+                <canvas id="reportChart" style="max-height: 450px;"></canvas>
+            </div>
+            <div class="table-responsive">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Staff Member</th>
+                            <th>Email</th>
+                            <th>Sales</th>
+                            <th>Items Sold</th>
+                            <th>Revenue Generated</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int staffRank = 1; }
+                        @foreach (var item in Model.StaffRanking)
+                        {
+                            <tr>
+                                <td><span class="rank-badge">@staffRank</span></td>
+                                <td><strong>@item.StaffName</strong></td>
+                                <td>@item.Email</td>
+                                <td><span style="color: #667eea; font-weight: 600;">@item.TotalSales</span></td>
+                                <td><span style="color: #f5576c; font-weight: 600;">@item.TotalQuantity</span></td>
+                                <td><strong style="color: #11998e;">@item.TotalRevenue.ToString("C")</strong></td>
+                            </tr>
+                            staffRank++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <!-- SAVE REPORT PANEL -->
+        <div class="save-report-panel">
+            <div class="save-panel-title">
+                <i class="fas fa-save"></i> Export Report
+            </div>
+            <form id="saveReportForm">
+                <div class="save-form-group">
+                    <input type="text" id="fileName" class="save-input" placeholder="Enter filename..." required />
+                    <select id="fileType" class="save-select">
+                        <option value=".pdf">PDF Document</option>
+                        <option value=".xlsx">Excel Spreadsheet</option>
+                    </select>
+                    <button type="button" class="save-btn" onclick="saveReport()">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DOCUMENT ARCHIVE SECTION -->
+    <div class="archive-section">
+        <div class="archive-header">
+            <i class="fas fa-archive"></i>
+            <h3>Archive</h3>
+        </div>
+        @if (Model.ArchivedDocuments != null && Model.ArchivedDocuments.Any())
+        {
+            <div class="table-responsive">
+                <table class="archive-table">
+                    <thead>
+                        <tr>
+                            <th>Filename</th>
+                            <th>FileType</th>
+                            <th>Date Created</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var doc in Model.ArchivedDocuments)
+                        {
+                            <tr>
+                                <td><strong>@doc.FileName</strong></td>
+                                <td>
+                                    @if (doc.FileType == ".pdf")
+                                    {
+                                        <span class="file-type-badge badge-pdf">PDF</span>
+                                    }
+                                    else if (doc.FileType == ".xlsx")
+                                    {
+                                        <span class="file-type-badge badge-excel">EXCEL</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="file-type-badge" style="background: #6c757d; color: white;">@doc.FileType</span>
+                                    }
+                                </td>
+                                <td>@doc.CreatedDate.ToString("MMM dd, yyyy HH:mm")</td>
+                                <td>
+                                    <span id="desc_@doc.FileName.Replace(".", "_").Replace(" ", "_")">
+                                        @(string.IsNullOrEmpty(doc.Description) ? "No description" : doc.Description)
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="archive-action-btn btn-download" onclick="downloadReport('@doc.FileName')">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="archive-action-btn btn-edit-desc" onclick="editDescription('@doc.FileName')">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="archive-action-btn btn-remove" onclick="deleteReport('@doc.FileName')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="no-data-message">
+                <i class="fas fa-folder-open"></i>
+                <div>No saved reports yet. Generate and export a report to get started!</div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- DESCRIPTION EDIT MODAL -->
+<div class="modal fade" id="editDescriptionModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" style="border-radius: 12px; border: none;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 12px 12px 0 0;">
+                <h5 class="modal-title" style="font-weight: 700;">
+                    <i class="fas fa-edit"></i> Edit Report Description
+                </h5>
+                <button type="button" class="close text-white" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 30px;">
+                <input type="hidden" id="edit_desc_filename" />
+                <div class="form-group">
+                    <label style="font-weight: 700; color: #2c3e50; margin-bottom: 10px;">Report Description:</label>
+                    <textarea id="edit_desc_content" class="form-control" rows="6"
+                              style="border: 2px solid #ddd; border-radius: 8px; padding: 15px; resize: both; min-height: 120px; font-size: 0.95rem;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer" style="border-top: 2px solid #e0e0e0; padding: 20px;">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="updateDescription()"
+                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border: none;">
+                    <i class="fas fa-save"></i> Save Description
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // ============ POPULAR PRODUCTS CHART ============
+            @if (Model.ReportType == "popular" && Model.PopularProducts != null && Model.PopularProducts.Any())
+            {
+                <text>
+                const popularCanvas = document.getElementById('reportChart');
+                if (popularCanvas) {
+                    const ctx = popularCanvas.getContext('2d');
+                    new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: [@Html.Raw(string.Join(",", Model.PopularProducts
+                                .Select(p => "'" + p.ProductName.Replace("'", "\\'") + "'")))],
+                            datasets: [{
+                                label: 'Revenue ($)',
+                                data: [@Html.Raw(string.Join(",", Model.PopularProducts
+                                    .Select(p => p.TotalRevenue.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))))],
+                                backgroundColor: [
+                                    'rgba(255, 99, 132, 0.9)',
+                                    'rgba(54, 162, 235, 0.9)',
+                                    'rgba(255, 206, 86, 0.9)',
+                                    'rgba(75, 192, 192, 0.9)',
+                                    'rgba(153, 102, 255, 0.9)',
+                                    'rgba(255, 159, 64, 0.9)',
+                                    'rgba(201, 203, 207, 0.9)',
+                                    'rgba(83, 102, 255, 0.9)',
+                                    'rgba(255, 99, 255, 0.9)',
+                                    'rgba(99, 255, 132, 0.9)'
+                                ],
+                                borderColor: '#fff',
+                                borderWidth: 3
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                    labels: {
+                                        boxWidth: 18,
+                                        padding: 15,
+                                        font: { size: 13, weight: '600' }
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: 'rgba(0,0,0,0.8)',
+                                    padding: 12,
+                                    titleFont: { size: 14, weight: 'bold' },
+                                    bodyFont: { size: 13 },
+                                    callbacks: {
+                                        label: function (context) {
+                                            const label = context.label || '';
+                                            const value = context.parsed || 0;
+                                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                            const percentage = ((value / total) * 100).toFixed(1);
+                                            return `${label}: $${value.toFixed(2)} (${percentage}%)`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+                </text>
+            }
+
+            // ============ SALES FREQUENCY CHART ============
+            else if (Model.ReportType == "sales" && Model.SalesFrequency != null && Model.SalesFrequency.Any())
+            {
+                <text>
+                const salesCanvas = document.getElementById('reportChart');
+                if (salesCanvas) {
+                    const ctx = salesCanvas.getContext('2d');
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: [@Html.Raw(string.Join(",", Model.SalesFrequency.Select(s => "'" + s.OrderDate.ToString("MMM dd") + "'")))],
+                            datasets: [{
+                                label: 'Daily Revenue',
+                                data: [@Html.Raw(string.Join(",", Model.SalesFrequency.Select(s => s.TotalRevenue.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))))],
+                                backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                                borderColor: 'rgba(102, 126, 234, 1)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 5,
+                                pointHoverRadius: 8,
+                                pointBackgroundColor: '#fff',
+                                pointBorderWidth: 3
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        font: { size: 14, weight: '600' },
+                                        padding: 15
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: 'rgba(0,0,0,0.8)',
+                                    padding: 12,
+                                    titleFont: { size: 14, weight: 'bold' },
+                                    bodyFont: { size: 13 }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(0,0,0,0.05)' },
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toLocaleString();
+                                        }
+                                    }
+                                },
+                                x: {
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+                </text>
+            }
+
+            // ============ CUSTOMER RANKING CHART ============
+            else if (Model.ReportType == "customer" && Model.CustomerRanking != null && Model.CustomerRanking.Any())
+            {
+                <text>
+                const customerCanvas = document.getElementById('reportChart');
+                if (customerCanvas) {
+                    const ctx = customerCanvas.getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: [@Html.Raw(string.Join(",", Model.CustomerRanking
+                                .Select(c => "'" + c.CustomerName.Replace("'", "\\'") + "'")))],
+                            datasets: [{
+                                label: 'Total Spent ($)',
+                                data: [@Html.Raw(string.Join(",", Model.CustomerRanking
+                                    .Select(c => c.TotalSpent.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))))],
+                                backgroundColor: 'rgba(17, 153, 142, 0.7)',
+                                borderColor: 'rgba(17, 153, 142, 1)',
+                                borderWidth: 2,
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            indexAxis: 'y',
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        font: { size: 14, weight: '600' },
+                                        padding: 15
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: 'rgba(0,0,0,0.8)',
+                                    padding: 12,
+                                    titleFont: { size: 14, weight: 'bold' },
+                                    bodyFont: { size: 13 }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(0,0,0,0.05)' },
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toLocaleString();
+                                        }
+                                    }
+                                },
+                                y: {
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+                </text>
+            }
+
+            // ============ STAFF PERFORMANCE CHART ============
+            else if (Model.ReportType == "staff" && Model.StaffRanking != null && Model.StaffRanking.Any())
+            {
+                <text>
+                const staffCanvas = document.getElementById('reportChart');
+                if (staffCanvas) {
+                    const ctx = staffCanvas.getContext('2d');
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: [@Html.Raw(string.Join(",", Model.StaffRanking
+                                .Select(s => "'" + s.StaffName.Replace("'", "\\'") + "'")))],
+                            datasets: [{
+                                label: 'Revenue Generated ($)',
+                                data: [@Html.Raw(string.Join(",", Model.StaffRanking
+                                    .Select(s => s.TotalRevenue.ToString("F2", System.Globalization.CultureInfo.InvariantCulture))))],
+                                backgroundColor: 'rgba(245, 87, 108, 0.7)',
+                                borderColor: 'rgba(245, 87, 108, 1)',
+                                borderWidth: 2,
+                                borderRadius: 8
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            indexAxis: 'y',
+                            plugins: {
+                                legend: {
+                                    display: true,
+                                    position: 'top',
+                                    labels: {
+                                        font: { size: 14, weight: '600' },
+                                        padding: 15
+                                    }
+                                },
+                                tooltip: {
+                                    backgroundColor: 'rgba(0,0,0,0.8)',
+                                    padding: 12,
+                                    titleFont: { size: 14, weight: 'bold' },
+                                    bodyFont: { size: 13 }
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(0,0,0,0.05)' },
+                                    ticks: {
+                                        callback: function(value) {
+                                            return '$' + value.toLocaleString();
+                                        }
+                                    }
+                                },
+                                y: {
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+                </text>
+            }
+        });
+
+        // ============ GLOBAL FUNCTIONS ============
+        function saveReport() {
+            const fileName = $('#fileName').val();
+            const fileType = $('#fileType').val();
+            const reportType = '@Model.ReportType';
+
+            if (!fileName) {
+                alert('Please enter a filename');
+                return;
+            }
+
+            $.post('@Url.Action("SaveReport", "Report")', {
+                reportType: reportType,
+                fileType: fileType,
+                fileName: fileName
+            }, function (result) {
+                if (result.success) {
+                    alert('✓ Report saved successfully!');
+                    location.reload();
+                } else {
+                    alert('✗ Error: ' + result.message);
+                }
+            }).fail(function() {
+                alert('✗ Failed to save report');
+            });
+        }
+
+        function downloadReport(fileName) {
+            window.location.href = '@Url.Action("DownloadReport", "Report")' + '?fileName=' + encodeURIComponent(fileName);
+        }
+
+        function deleteReport(fileName) {
+            if (!confirm('Are you sure you want to permanently delete this report?')) {
+                return;
+            }
+
+            $.post('@Url.Action("DeleteReport", "Report")', { fileName: fileName }, function (result) {
+                if (result.success) {
+                    alert('✓ Report deleted successfully');
+                    location.reload();
+                } else {
+                    alert('✗ Error: ' + result.message);
+                }
+            }).fail(function() {
+                alert('✗ Failed to delete report');
+            });
+        }
+
+        function editDescription(fileName) {
+            $('#edit_desc_filename').val(fileName);
+            const safeFileName = fileName.replace(/\./g, '_').replace(/ /g, '_');
+            const currentDesc = $('#desc_' + safeFileName).text();
+            $('#edit_desc_content').val(currentDesc === 'No description' ? '' : currentDesc);
+            $('#editDescriptionModal').modal('show');
+        }
+
+        function updateDescription() {
+            const fileName = $('#edit_desc_filename').val();
+            const description = $('#edit_desc_content').val();
+
+            $.post('@Url.Action("UpdateDescription", "Report")', {
+                fileName: fileName,
+                description: description
+            }, function (result) {
+                if (result.success) {
+                    alert('✓ Description updated successfully');
+                    $('#editDescriptionModal').modal('hide');
+                    location.reload();
+                } else {
+                    alert('✗ Error: ' + result.message);
+                }
+            }).fail(function() {
+                alert('✗ Failed to update description');
+            });
+        }
+    </script>
+}

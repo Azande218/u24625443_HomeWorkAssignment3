@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - BikeStores </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            --accent-color: #ff6b35;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Arial', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fbf2c4;
+        }
+
+        /* Modern Navbar */
+        .top-navigation {
+            background: #6a8e8f;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            color: white !important;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .brand-logo i {
+            font-size: 2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: rgba(255,255,255,0.95) !important;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 2px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-menu a:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+            .nav-menu a.active {
+                background-color: #0a2d2e ;
+                box-shadow: 0 4px 12px rgba(255,107,53,0.4);
+            }
+
+        /* Enhanced Pagination */
+        .pagination-container {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pagination li {
+            list-style: none;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 10px 16px;
+            color: #1e3c72;
+            text-decoration: none;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            min-width: 45px;
+            text-align: center;
+        }
+
+        .pagination .active span {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(30,60,114,0.3);
+        }
+
+        .pagination a:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255,107,53,0.3);
+        }
+
+        .pagination .disabled span {
+            color: #ccc;
+            border-color: #f0f0f0;
+            cursor: not-allowed;
+            background-color: #fafafa;
+        }
+
+        /* Footer Styling */
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 60px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Mobile Responsive */
+        @@media (max-width: 768px) {
+            .nav-wrapper {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .nav-menu a {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-navigation">
+        <div class="nav-wrapper">
+            <a class="brand-logo" href="@Url.Action("Index", "Home")">
+                <i class="fas fa-bicycle"></i>
+                <span>BikeStores </span>
+            </a>
+            <ul class="nav-menu">
+                <li>
+                    <a href="@Url.Action("Index", "Home")" class="@(ViewContext.RouteData.Values["action"].ToString() == "Index" && ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "Maintain")" class="@(ViewContext.RouteData.Values["controller"].ToString() == "Maintain" ? "active" : "")">
+                        <i class="fas fa-cogs"></i> Maintain
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "Report")" class="@(ViewContext.RouteData.Values["controller"].ToString() == "Report" ? "active" : "")">
+                        <i class="fas fa-chart-line"></i> Reports
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="padding: 30px 40px; max-width: 1400px; margin: 0 auto;">
+        @RenderBody()
+    </div>
+
+    <footer>
+        <p>
+            <i class="fas fa-copyright"></i> @DateTime.Now.Year BikeStores 
+        </p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,666 @@
+﻿@using PagedList.Mvc
+@using PagedList
+@model u24625443_HW03.ViewModels.HomeViewModel
+@{
+    ViewBag.Title = "Home" ;
+}
+
+<style>
+    .section-card {
+        background: #ffd380;
+        border-radius: 2px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        margin-bottom: 15px;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+    .section-header {
+        padding: 25px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid;
+    }
+
+        .section-header.staff-section {
+            background: #bc5090;
+            border-color: #a3b7ca;
+        }
+
+        .section-header.customer-section {
+            background: #bc5090;
+            border-color: #a3b7ca;
+        }
+        .section-header.product-section {
+            background: #bc5090;
+            border-color: #a3b7ca;
+        }
+
+    .section-title {
+        color: #a3b7ca;
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .add-btn {
+        background: #8a508f;
+        color: #a3b7ca;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 2px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+    .data-table {
+        width: 100%;
+        margin: 0;
+    }
+
+        .data-table thead {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .data-table th {
+            padding: 15px 20px;
+            font-weight: 600;
+            color: #495057;
+            border: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+            .data-table tbody tr:hover {
+                background-color: #f8f9fa;
+            }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 2px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-active {
+        background: #008585;
+        color: #155724;
+    }
+
+    .status-inactive {
+        background: #c7522a;
+        color: #721c24;
+    }
+
+    .product-img {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 2px;
+    }
+
+    .filter-panel {
+        background: #879693;
+        padding: 20px 25px;
+        border-radius: 2px;
+        margin-bottom: 20px;
+    }
+
+    .filter-label {
+        font-weight: 600;
+        color: #495057;
+        margin-right: 12px;
+    }
+
+    .filter-select {
+        border: 2px solid #dee2e6;
+        border-radius: 2px;
+        padding: 8px 15px;
+        margin-right: 12px;
+        transition: border-color 0.3s ease;
+    }
+
+        .filter-select:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+    .filter-btn {
+        padding: 8px 24px;
+        border-radius: 2px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .filter-btn-primary {
+        background: #deae9f;
+        color: white;
+    }
+
+    .filter-btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .filter-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .modal-header-custom {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .modal-header-customer {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .modal-content {
+        border-radius: 12px;
+        border: none;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 10px 15px;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+    .alert-custom {
+        border-radius: 8px;
+        border: none;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+</style>
+
+<div class="container-fluid">
+    <h1 class="mb-4" style="color: #d35400; font-weight: 700; ">
+        <i class="fas fa-tachometer-alt"></i> Home
+    </h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-custom alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="close" data-dismiss="alert">
+                <span>&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-custom alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+            <button type="button" class="close" data-dismiss="alert">
+                <span>&times;</span>
+            </button>
+        </div>
+    }
+
+    <!-- STAFF SECTION -->
+    <div class="section-card">
+        <div class="section-header staff-section">
+            <h3 class="section-title">
+                <i class="fas fa-user-tie"></i> Staff Members
+            </h3>
+            <button class="add-btn" data-toggle="modal" data-target="#staffModal">
+                <i class="fas fa-plus-circle"></i> New Staff
+            </button>
+        </div>
+        <div style="padding: 25px;">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Staff id</th>
+                            <th>First and Last Name</th>
+                            <th>Email</th>
+                            <th>Cellphone Number</th>
+                            <th>Store Location</th>
+                            <th>Reports To</th>
+                            <th>Employment Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var staff in (IPagedList<u24625443_HW03.ViewModels.StaffViewModel>)ViewBag.StaffPage)
+                        {
+                            <tr>
+                                <td><strong>#@staff.StaffId</strong></td>
+                                <td>@staff.FirstName @staff.LastName</td>
+                                <td><i class="fas fa-envelope"></i> @staff.Email</td>
+                                <td><i class="fas fa-phone"></i> @staff.Phone</td>
+                                <td><i class="fas fa-store"></i> @staff.StoreName</td>
+                                <td>@staff.ManagerName</td>
+                                <td>
+                                    @if (staff.Active == 1)
+                                    {
+                                        <span class="status-badge status-active">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge status-inactive">Inactive</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                @Html.PagedListPager(
+                         (IPagedList)ViewBag.StaffPage,
+                         page => Url.Action("Index", new
+                         {
+                             staffPage = page,
+                             customerPage = ViewBag.CurrentCustomerPage,
+                             productPage = ViewBag.CurrentProductPage,
+                             brandFilter = ViewBag.SelectedBrand,
+                             categoryFilter = ViewBag.SelectedCategory
+                         }),
+                         new PagedListRenderOptions
+                         {
+                             DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                             DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                             DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                             DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                             MaximumPageNumbersToDisplay = 5,
+                             LiElementClasses = new string[] { },
+                             LinkToFirstPageFormat = "«",
+                             LinkToPreviousPageFormat = "‹",
+                             LinkToNextPageFormat = "›",
+                             LinkToLastPageFormat = "»"
+                         }
+                     )
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMERS SECTION -->
+    <div class="section-card">
+        <div class="section-header customer-section">
+            <h3 class="section-title">
+                <i class="fas fa-users"></i> Customers
+            </h3>
+            <button class="add-btn" data-toggle="modal" data-target="#customerModal">
+                <i class="fas fa-user-plus"></i> New Customer
+            </button>
+        </div>
+        <div style="padding: 25px;">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Customer id</th>
+                            <th>First and Last Name</th>
+                            <th>Email</th>
+                            <th>Cellphone Number</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>ZIP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var customer in (IPagedList<u24625443_HW03.ViewModels.CustomerViewModel>)ViewBag.CustomerPage)
+                        {
+                            <tr>
+                                <td><strong>#@customer.CustomerId</strong></td>
+                                <td>@customer.FirstName @customer.LastName</td>
+                                <td><i class="fas fa-envelope"></i> @customer.Email</td>
+                                <td><i class="fas fa-phone-alt"></i> @customer.Phone</td>
+                                <td><i class="fas fa-map-marker-alt"></i> @customer.Street</td>
+                                <td>@customer.City</td>
+                                <td>@customer.State</td>
+                                <td>@customer.ZipCode</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                @Html.PagedListPager(
+                         (IPagedList)ViewBag.CustomerPage,
+                         page => Url.Action("Index", new
+                         {
+                             staffPage = ViewBag.CurrentStaffPage,
+                             customerPage = page,
+                             productPage = ViewBag.CurrentProductPage,
+                             brandFilter = ViewBag.SelectedBrand,
+                             categoryFilter = ViewBag.SelectedCategory
+                         }),
+                         new PagedListRenderOptions
+                         {
+                             DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                             DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                             DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                             DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                             MaximumPageNumbersToDisplay = 5,
+                             LiElementClasses = new string[] { },
+                             LinkToFirstPageFormat = "«",
+                             LinkToPreviousPageFormat = "‹",
+                             LinkToNextPageFormat = "›",
+                             LinkToLastPageFormat = "»"
+                         }
+                     )
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <div class="section-card">
+        <div class="section-header product-section">
+            <h3 class="section-title">
+                <i class="fas fa-bicycle"></i> Products
+            </h3>
+        </div>
+        <div style="padding: 25px;">
+            <!-- FILTER PANEL -->
+            <form method="get" class="filter-panel">
+                <input type="hidden" name="staffPage" value="@ViewBag.CurrentStaffPage" />
+                <input type="hidden" name="customerPage" value="@ViewBag.CurrentCustomerPage" />
+                <input type="hidden" name="productPage" value="@ViewBag.CurrentProductPage" />
+
+                <div class="d-flex align-items-center flex-wrap">
+                    <span class="filter-label"><i class="fas fa-filter"></i> Filter Products:</span>
+
+                    <select name="brandFilter" class="filter-select">
+                        <option value="">All Brands</option>
+                        @foreach (var brand in ViewBag.Brands)
+                        {
+                            <option value="@brand.brand_id" @(ViewBag.SelectedBrand == brand.brand_id ? "selected" : "")>
+                                @brand.brand_name
+                            </option>
+                        }
+                    </select>
+
+                    <select name="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        @foreach (var category in ViewBag.Categories)
+                        {
+                            <option value="@category.category_id" @(ViewBag.SelectedCategory == category.category_id ? "selected" : "")>
+                                @category.category_name
+                            </option>
+                        }
+                    </select>
+
+                    <button type="submit" class="filter-btn filter-btn-primary">
+                        <i class="fas fa-search"></i> Apply Filter
+                    </button>
+                    <a href="@Url.Action("Index")" class="filter-btn filter-btn-secondary" style="margin-left: 10px; text-decoration: none;">
+                        <i class="fas fa-times"></i> Reset
+                    </a>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bicycle image</th>
+                            <th>Product id</th>
+                            <th>Product Name</th>
+                            <th>Product Brand</th>
+                            <th>Category</th>
+                            <th>Year</th>
+                            <th>Price (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in (IPagedList<u24625443_HW03.ViewModels.ProductViewModel>)ViewBag.ProductPage)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@Url.Content(product.ImagePath)"
+                                         alt="@product.BrandName"
+                                         class="product-img" />
+                                </td>
+                                <td><strong>#@product.ProductId</strong></td>
+                                <td>@product.ProductName</td>
+                                <td><span style="font-weight: 600; color: #667eea;">@product.BrandName</span></td>
+                                <td>@product.CategoryName</td>
+                                <td>@product.ModelYear</td>
+                                <td><strong style="color: #11998e;">@product.ListPrice.ToString("C")</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-container">
+                @Html.PagedListPager(
+                         (IPagedList)ViewBag.ProductPage,
+                         page => Url.Action("Index", new
+                         {
+                             staffPage = ViewBag.CurrentStaffPage,
+                             customerPage = ViewBag.CurrentCustomerPage,
+                             productPage = page,
+                             brandFilter = ViewBag.SelectedBrand,
+                             categoryFilter = ViewBag.SelectedCategory
+                         }),
+                         new PagedListRenderOptions
+                         {
+                             DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                             DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                             DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                             DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                             MaximumPageNumbersToDisplay = 5,
+                             LiElementClasses = new string[] { },
+                             LinkToFirstPageFormat = "«",
+                             LinkToPreviousPageFormat = "‹",
+                             LinkToNextPageFormat = "›",
+                             LinkToLastPageFormat = "»"
+                         }
+                     )
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STAFF MODAL -->
+<div class="modal fade" id="staffModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            @using (Html.BeginForm("CreateStaff", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header modal-header-custom">
+
+
+                    <h5 class="modal-title"><i class="fas fa-user-plus"></i> Register New Team Member</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="padding: 30px;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>First Name <span style="color: red;">*</span></label>
+                                <input type="text" name="FirstName" class="form-control" placeholder="Enter first name" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Last Name <span style="color: red;">*</span></label>
+                                <input type="text" name="LastName" class="form-control" placeholder="Enter last name" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address <span style="color: red;">*</span></label>
+                        <input type="email" name="Email" class="form-control" placeholder="name@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="Phone" class="form-control" placeholder="555 123 4567" />
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned Store <span style="color: red;">*</span></label>
+                        <select name="StoreId" class="form-control" required>
+                            <option value="">-- Select Store --</option>
+                            @foreach (var store in ViewBag.Stores)
+                            {
+                                <option value="@store.store_id">@store.store_name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Manager/Supervisor</label>
+                        <select name="ManagerId" class="form-control">
+                            <option value="">-- No Manager --</option>
+                            @foreach (var manager in ViewBag.Managers)
+                            {
+                                <option value="@manager.StaffId">@manager.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Employment Status</label>
+                        <select name="Active" class="form-control">
+                            <option value="1" selected>Active</option>
+                            <option value="0">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 2px solid #e0e0e0; padding: 20px;">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                        <i class="fas fa-save"></i> Save Staff Member
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- CUSTOMER MODAL -->
+<div class="modal fade" id="customerModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            @using (Html.BeginForm("CreateCustomer", "Home", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-header modal-header-customer">
+                    <h5 class="modal-title"><i class="fas fa-user-plus"></i> Add New Customer</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="padding: 30px;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>First Name <span style="color: red;">*</span></label>
+                                <input type="text" name="FirstName" class="form-control" placeholder="Enter first name" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Last Name <span style="color: red;">*</span></label>
+                                <input type="text" name="LastName" class="form-control" placeholder="Enter last name" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address <span style="color: red;">*</span></label>
+                        <input type="email" name="Email" class="form-control" placeholder="customer@email.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="Phone" class="form-control" placeholder="Contact phone" />
+                    </div>
+                    <div class="form-group">
+                        <label>Street Address</label>
+                        <input type="text" name="Street" class="form-control" placeholder="123 Main Street" />
+                    </div>
+                    <div class="row">
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="City" class="form-control" placeholder="City" />
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" name="State" class="form-control" placeholder="State" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>ZIP Code</label>
+                                <input type="text" name="ZipCode" class="form-control" placeholder="12345" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 2px solid #e0e0e0; padding: 20px;">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-success" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border: none;">
+                        <i class="fas fa-check"></i> Add Customer
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>$(document).ready(function () {
+            // Auto-dismiss alerts
+            setTimeout(function () {
+                $('.alert-custom').fadeOut('slow');
+            }, 5000);
+        });</script>
+}
